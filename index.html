@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+    <form id="formContato">
+        <input type="text" id="nome" placeholder="Nome (min. 10)">
+        <input type="text" id="telefone" placeholder="Telefone (10 dígitos)">
+        <input type="email" id="email" placeholder="E-mail">
+        <textarea id="opiniao" placeholder="Opinião (10 a 50)"></textarea>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <script>
+        document.getElementById('formContato').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome').value.trim();
+            const telefone = document.getElementById('telefone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const opiniao = document.getElementById('opiniao').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (nome === "" || nome.length < 10) {
+                alert("O nome deve ser preenchido e ter no mínimo 10 caracteres.");
+                return;
+            }
+
+            if (telefone === "" || telefone.length !== 10) {
+                alert("O telefone deve ser preenchido e ter exatamente 10 caracteres.");
+                return;
+            }
+
+            if (email === "" || !emailRegex.test(email)) {
+                alert("O e-mail deve ser preenchido e estar em um formato válido.");
+                return;
+            }
+
+            if (opiniao === "" || opiniao.length < 10 || opiniao.length > 50) {
+                alert("A opinião deve ser preenchida e ter entre 10 e 50 caracteres.");
+                return;
+            }
+
+            alert("Formulário validado com sucesso!");
+            this.submit();
+        });
+    </script>
+
+</body>
+</html>
